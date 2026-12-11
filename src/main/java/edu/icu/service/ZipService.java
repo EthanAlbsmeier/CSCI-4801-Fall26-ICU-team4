@@ -1,18 +1,24 @@
 package edu.icu.service;
 
-import edu.icu.data.DatabaseManager;
-import edu.icu.model.Student;
-import edu.icu.model.Submission;
-
-import java.io.*;
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
+
+import edu.icu.data.DatabaseManager;
+import edu.icu.model.Student;
+import edu.icu.model.Submission;
 
 public class ZipService {
     private final DatabaseManager db;
@@ -29,13 +35,8 @@ public class ZipService {
      */
     public int importRosterZip(String zipFilePath) throws IOException {
         Path zipPath = Paths.get(zipFilePath.trim());
-        /*
+        
         if (!Files.exists(zipPath)) {
-            throw new FileNotFoundException("Roster ZIP file not found: " + zipFilePath);
-        }
-        */
-
-        if (true) {
             throw new FileNotFoundException("Roster ZIP file not found: " + zipFilePath);
         }
 
