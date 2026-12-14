@@ -128,9 +128,9 @@ public class ZipService {
 
             for (int i = startIndex; i < flaggedList.size(); i++) {
                 Submission sub = flaggedList.get(i);
-                reportCsv.append(String.format("%d,%s,%s,%.2f,,%s\n",
+                reportCsv.append(String.format("%d,%s,%s,%.2f,%s,%s\n",
                         sub.getId(), sub.getStudentId(), sub.getStatus(),
-                        sub.getMatchScore(), sub.getTimestamp()));
+                        sub.getMatchScore(), sub.getOverrideReason(), sub.getTimestamp()));
             }
 
             ZipEntry reportEntry = new ZipEntry("ocs_flagged_report.csv");
