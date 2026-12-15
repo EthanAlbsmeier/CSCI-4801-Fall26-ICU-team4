@@ -130,8 +130,15 @@ public class Main {
             String overrideChoice = scanner.nextLine().trim().toLowerCase();
 
             if (overrideChoice.equals("y")) {
-                System.out.print("Enter mandatory override justification reason: ");
-                String reason = scanner.nextLine().trim();
+                String reason;
+                while (true) {
+                    System.out.print("Enter mandatory override justification reason: ");
+                    reason = scanner.nextLine().trim();
+                    if (!reason.isEmpty()) {
+                        break;
+                    }
+                    System.out.println("Override justification is required and cannot be blank. Please enter a reason.");
+                }
                 int logId = db.logSubmission(selectedStudent.getStudentId(), "ACCEPTED_WITH_OVERRIDE", score, reason, liveImagePath);
                 System.out.println("OVERRIDE LOGGED -> Submission ACCEPTED_WITH_OVERRIDE (Log #" + logId + ").");
             } else {
