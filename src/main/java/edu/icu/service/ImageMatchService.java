@@ -54,6 +54,6 @@ public class ImageMatchService {
     }
 
     public boolean isMatchPassed(double score) {
-        return score > MATCH_THRESHOLD;
+        return score >= MATCH_THRESHOLD;
     }
 }
